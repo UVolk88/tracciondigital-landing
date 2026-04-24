@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5 Prompts de ChatGPT para Vender Más — Tracción Digital</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #0d1117; color: #f0f0f0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .container { max-width: 560px; width: 100%; text-align: center; }
+    .badge { display: inline-block; background: rgba(0,200,150,0.15); color: #00c896; border: 1px solid rgba(0,200,150,0.3); border-radius: 100px; padding: 6px 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 24px; }
+    h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 800; line-height: 1.2; margin-bottom: 16px; color: #ffffff; }
+    h1 span { color: #00c896; }
+    .subtitle { font-size: 17px; color: #94a3b8; line-height: 1.6; margin-bottom: 32px; }
+    .form-group { margin-bottom: 14px; }
+    input { width: 100%; padding: 14px 18px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; color: #f0f0f0; font-size: 16px; transition: border-color 0.2s; outline: none; }
+    input:focus { border-color: #00c896; }
+    input::placeholder { color: #64748b; }
+    .btn { width: 100%; padding: 16px 24px; background: #00c896; color: #0d1117; border: none; border-radius: 10px; font-size: 17px; font-weight: 700; cursor: pointer; transition: background 0.2s, transform 0.1s; letter-spacing: -0.3px; margin-top: 8px; }
+    .btn:hover { background: #00e0a8; }
+    .btn:active { transform: scale(0.99); }
+    .btn:disabled { background: #334155; color: #64748b; cursor: not-allowed; }
+    .privacy { font-size: 12px; color: #475569; margin-top: 12px; line-height: 1.5; }
+    .success-msg { display: none; background: rgba(0,200,150,0.1); border: 1px solid rgba(0,200,150,0.3); border-radius: 12px; padding: 24px; color: #00c896; font-size: 16px; font-weight: 600; margin-top: 16px; }
+    .success-msg .check { font-size: 32px; margin-bottom: 10px; }
+    .error-msg { display: none; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; padding: 12px 16px; color: #f87171; font-size: 14px; margin-top: 10px; }
+    .prompts-preview { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 28px; text-align: left; }
+    .prompt-chip { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 14px; font-size: 13px; color: #94a3b8; }
+    .prompt-num { color: #00c896; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .brand { margin-top: 40px; font-size: 13px; color: #334155; }
+    .brand strong { color: #475569; }
+    @media (max-width: 480px) { .prompts-preview { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">Descarga Gratuita</div>
+    <h1>5 Prompts de <span>ChatGPT</span> para Vender Más Desde Hoy</h1>
+    <p class="subtitle">Para dueños de negocio que quieren usar IA sin perder tiempo aprendiendo tecnología. Copia, pega y obtén resultados en minutos.</p>
+    <div class="prompts-preview">
+      <div class="prompt-chip"><div class="prompt-num">Prompt 1</div>Respuestas a objeciones de venta</div>
+      <div class="prompt-chip"><div class="prompt-num">Prompt 2</div>Seguimiento a prospectos fríos</div>
+      <div class="prompt-chip"><div class="prompt-num">Prompt 3</div>Ideas de contenido para redes</div>
+      <div class="prompt-chip"><div class="prompt-num">Prompt 4</div>Describir tu servicio con deseo</div>
+      <div class="prompt-chip" style="grid-column:span 1"><div class="prompt-num">Prompt 5</div>Diseñar una oferta irresistible</div>
+    </div>
+    <form id="captureForm">
+      <div class="form-group"><input type="text" id="nombre" placeholder="Tu nombre" required autocomplete="given-name"></div>
+      <div class="form-group"><input type="email" id="email" placeholder="Tu correo electrónico" required autocomplete="email"></div>
+      <button type="submit" class="btn" id="submitBtn">Enviarme los 5 Prompts Gratis →</button>
+      <div id="errorMsg" class="error-msg"></div>
+    </form>
+    <div id="successMsg" class="success-msg">
+      <div class="check">✓</div>
+      ¡Listo! Los prompts están en camino a tu correo.<br>
+      <small style="color:#64748b;font-weight:400;font-size:13px;display:block;margin-top:8px;">Revisa tu bandeja de entrada (y spam por si acaso).</small>
+    </div>
+    <p class="privacy">Sin spam. Sin compartir con terceros. Solo contenido de valor de Tracción Digital.</p>
+    <div class="brand"><strong>Tracción Digital</strong> — Herramientas digitales e IA para vender más</div>
+  </div>
+  <script>
+    document.getElementById('captureForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const errorMsg = document.getElementById('errorMsg');
+      const successMsg = document.getElementById('successMsg');
+      btn.disabled = true;
+      btn.textContent = 'Enviando...';
+      errorMsg.style.display = 'none';
+      try {
+        const res = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            nombre: document.getElementById('nombre').value.trim(),
+            email: document.getElementById('email').value.trim()
+          })
+        });
+        if (res.ok) {
+          document.getElementById('captureForm').style.display = 'none';
+          successMsg.style.display = 'block';
+        } else {
+          throw new Error('Error al registrar');
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Enviarme los 5 Prompts Gratis →';
+        errorMsg.textContent = 'Hubo un problema. Por favor intenta de nuevo.';
+        errorMsg.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
